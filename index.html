@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAYA.Dagnogo — Économe & Administration scolaire</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">MD</div>
+      <h1>MAYA.Dagnogo</h1>
+      <p>Économe & Administration scolaire</p>
+
+      <form id="loginForm">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="username" placeholder="admin" required />
+
+        <label>Mot de passe</label>
+        <input type="password" id="password" placeholder="1234" required />
+
+        <button type="submit">Se connecter</button>
+      </form>
+
+      <small>Identifiant démo : admin | Mot de passe : 1234</small>
+    </div>
+  </section>
+
+  <section id="appPage" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo small">MD</div>
+        <h2>MAYA.Dagnogo</h2>
+        <p>Administration scolaire</p>
+      </div>
+
+      <nav>
+        <button onclick="showSection('dashboard')" class="nav-btn active">Tableau de bord</button>
+        <button onclick="showSection('students')">Élèves</button>
+        <button onclick="showSection('payments')">Paiements</button>
+        <button onclick="showSection('receipts')">Reçus</button>
+        <button onclick="showSection('reports')">Export / Import</button>
+        <button onclick="logout()" class="logout">Déconnexion</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1>MAYA.Dagnogo — Économe & Administration scolaire</h1>
+          <p>Gestion des élèves affectés et non-affectés de la 6e à la Terminale</p>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section">
+        <h2>Tableau de bord</h2>
+        <div class="stats">
+          <div class="stat-card">
+            <h3>Total élèves</h3>
+            <p id="totalStudents">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Affectés</h3>
+            <p id="totalAffected">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Non-affectés</h3>
+            <p id="totalNonAffected">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total encaissé</h3>
+            <p id="totalPaid">0 FCFA</p>
+          </div>
+          <div class="stat-card">
+            <h3>Reste à payer</h3>
+            <p id="totalRemaining">0 FCFA</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="section hidden">
+        <h2>Gestion des élèves</h2>
+
+        <form id="studentForm" class="form-grid">
+          <input type="hidden" id="editIndex" />
+
+          <div>
+            <label>Matricule</label>
+            <input type="text" id="matricule" required />
+          </div>
+
+          <div>
+            <label>Nom</label>
+            <input type="text" id="nom" required />
+          </div>
+
+          <div>
+            <label>Prénom</label>
+            <input type="text" id="prenom" required />
+          </div>
+
+          <div>
+            <label>Sexe</label>
+            <select id="sexe" required>
+              <option value="">Choisir</option>
+              <option>Fille</option>
+              <option>Garçon</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Classe</label>
+            <select id="classe" required>
+              <option value="">Choisir</option>
+              <option>6e</option>
+              <option>5e</option>
+              <option>4e</option>
+              <option>3e</option>
+              <option>2nde</option>
+              <option>1ère</option>
+              <option>Terminale</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Statut</label>
+            <select id="statut" required>
+              <option value="">Choisir</option>
+              <option value="Affecté">Affecté</option>
+              <option value="Non-affecté">Non-affecté</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Montant total à payer</label>
+            <input type="number" id="montantTotal" required />
+          </div>
+
+          <div>
+            <label>Montant payé</label>
+            <input type="number" id="montantPaye" required />
+          </div>
+
+          <div>
+            <label>Téléphone parent</label>
+            <input type="text" id="telephone" />
+          </div>
+
+          <div>
+            <label>Adresse</label>
+            <input type="text" id="adresse" />
+          </div>
+
+          <button type="submit" class="full">Enregistrer l'élève</button>
+        </form>
+
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Rechercher par matricule, nom, classe..." />
+          <select id="filterStatut">
+            <option value="">Tous</option>
+            <option value="Affecté">Affectés</option>
+            <option value="Non-affecté">Non-affectés</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Matricule</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Classe</th>
+                <th>Statut</th>
+                <th>Total</th>
+                <th>Payé</th>
+                <th>Reste</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="payments" class="section hidden">
+        <h2>Ajouter un paiement</h2>
+
+        <form id="paymentForm" class="form-grid">
+          <div>
+            <label>Matricule de l'élève</label>
+            <input type="text" id="paymentMatricule" required />
+          </div>
+
+          <div>
+            <label>Montant payé</label>
+            <input type="number" id="paymentAmount" required />
+          </div>
+
+          <div>
+            <label>Motif</label>
+            <select id="paymentReason">
+              <option>Frais de scolarité</option>
+              <option>Inscription</option>
+              <option>Tenue scolaire</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <button type="submit" class="full">Ajouter le paiement</button>
+        </form>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Matricule</th>
+                <th>Nom élève</th>
+                <th>Montant</th>
+                <th>Motif</th>
+              </tr>
+            </thead>
+            <tbody id="paymentTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="receipts" class="section hidden">
+        <h2>Impression des reçus</h2>
+        <p>Entrez un matricule pour générer le reçu.</p>
+
+        <div class="toolbar">
+          <input type="text" id="receiptMatricule" placeholder="Exemple : MAT001" />
+          <button onclick="generateReceipt()">Générer le reçu</button>
+          <button onclick="window.print()">Imprimer</button>
+        </div>
+
+        <div id="receiptBox" class="receipt"></div>
+      </section>
+
+      <section id="reports" class="section hidden">
+        <h2>Export / Import des données</h2>
+
+        <div class="toolbar">
+          <button onclick="exportJSON()">Exporter JSON</button>
+          <button onclick="exportCSV()">Exporter Excel CSV</button>
+
+          <label class="file-label">
+            Importer JSON
+            <input type="file" id="importJSON" accept=".json" hidden />
+          </label>
+        </div>
+
+        <p class="note">
+          Le fichier JSON permet de sauvegarder et restaurer toutes les données.
+          Le fichier CSV peut être ouvert avec Excel.
+        </p>
+      </section>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #1d2433;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #123c69, #0b1f3a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  width: 420px;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #123c69;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.logo.small {
+  width: 55px;
+  height: 55px;
+  font-size: 20px;
+  background: white;
+  color: #123c69;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #c7ced9;
+  font-size: 15px;
+}
+
+button {
+  background: #123c69;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #0b2a4d;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 270px;
+  background: #123c69;
+  color: white;
+  padding: 25px 18px;
+  position: fixed;
+  height: 100vh;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand h2 {
+  margin-bottom: 5px;
+}
+
+.brand p {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.sidebar nav button {
+  background: transparent;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,.2);
+  margin-bottom: 8px;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: white;
+  color: #123c69;
+}
+
+.logout {
+  background: #b42318 !important;
+}
+
+.content {
+  margin-left: 270px;
+  padding: 25px;
+  width: calc(100% - 270px);
+}
+
+.topbar {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.section {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: #f0f5ff;
+  padding: 20px;
+  border-radius: 14px;
+  border-left: 5px solid #123c69;
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.stat-card p {
+  font-size: 24px;
+  font-weight: bold;
+  color: #123c69;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select {
+  flex: 1;
+}
+
+.toolbar button,
+.file-label {
+  width: auto;
+  padding: 11px 18px;
+}
+
+.file-label {
+  background: #198754;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+th {
+  background: #123c69;
+  color: white;
+}
+
+td, th {
+  padding: 10px;
+  border: 1px solid #d7dce5;
+  text-align: center;
+}
+
+.badge-green {
+  color: #087f23;
+  font-weight: bold;
+}
+
+.badge-red {
+  color: #b42318;
+  font-weight: bold;
+}
+
+.action-btn {
+  width: auto;
+  padding: 7px 10px;
+  margin: 2px;
+}
+
+.edit {
+  background: #f59e0b;
+}
+
+.delete {
+  background: #b42318;
+}
+
+.receipt {
+  background: #fff;
+  border: 2px dashed #123c69;
+  padding: 25px;
+  margin-top: 20px;
+  max-width: 650px;
+}
+
+.receipt h2 {
+  text-align: center;
+  color: #123c69;
+}
+
+.note {
+  background: #fff7db;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receiptBox, #receiptBox * {
+    visibility: visible;
+  }
+
+  #receiptBox {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .app {
+    flex-direction: column;
+  }
+
+  .content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .stats,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: span 1;
+  }
+}
